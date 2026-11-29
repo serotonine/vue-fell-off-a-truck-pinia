@@ -32,7 +32,16 @@ function addProduct(e) {
     <div class="loader">
       <base-loader :error="error" :is-loading="isLoading" />
     </div>
-    <h2 class="product-detail-page_title">Product / {{ product?.category }}</h2>
+    <h2 class="product-detail-page_title">
+      <span>Product / </span
+      ><router-link
+        :to="{
+          name: 'products-category-route',
+          params: { categoryId: product?.category },
+        }"
+        >{{ product?.category }}</router-link
+      >
+    </h2>
     <transition name="productmounted" appear>
       <section v-if="product" class="product-detail" :key="product.id">
         <article class="product-detail_thumbnail">
@@ -52,9 +61,8 @@ function addProduct(e) {
             <h3>{{ euroFormat.format(product.price) }}</h3>
           </section>
           <footer class="product-cta">
-        <div>
+            <div>
               <button class="btn btn-add-to-cart" @click="addProduct($event)">
-                
                 Add to cart
               </button>
               <output>
@@ -63,11 +71,9 @@ function addProduct(e) {
                     >{{ product.title }} added in basket</small
                   >
                 </transition>
-                
               </output>
-        </div>
-        <favorite-btn :product="product" :size="24"></favorite-btn>
-
+            </div>
+            <favorite-btn :product="product" :size="24"></favorite-btn>
           </footer>
         </aside>
       </section>
@@ -76,8 +82,8 @@ function addProduct(e) {
 </template>
 
 <style scoped>
-.product-detail-page{
-   flex: 1;
+.product-detail-page {
+  flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -120,12 +126,11 @@ function addProduct(e) {
     }
   }
   .product-detail_infos {
-   
     background-color: white;
-     @media (min-width: 640px) {
+    @media (min-width: 640px) {
       align-self: center;
       border-left: 1px solid darkslategray;
-    padding: 2em 0 2em 2em;
+      padding: 2em 0 2em 2em;
     }
   }
   .product-detail_name {
@@ -136,12 +141,12 @@ function addProduct(e) {
     margin-top: 0;
     font-weight: 500;
   }
-  .product-cta{
+  .product-cta {
     display: flex;
     justify-content: space-between;
   }
   output {
-    display:block;
+    display: block;
     padding-left: 0.25em;
     font-size: small;
   }

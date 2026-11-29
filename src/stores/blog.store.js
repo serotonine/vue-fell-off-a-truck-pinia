@@ -24,6 +24,7 @@ export const useBlogStore = defineStore("blog", {
   },
 
   actions: {
+    /* POST TAGS */
     // Pick & remove randomly a Hex color from BG_COLORS array.
     pickBgColor() {
       if (this.bgColors.length === 0) {
@@ -32,7 +33,7 @@ export const useBlogStore = defineStore("blog", {
       const index = Math.floor(Math.random() * this.bgColors.length);
       return this.bgColors.splice(index, 1)[0];
     },
-    /* POST TAGS */
+
     // Set a hex color for each tag and set tagsColor state.
     setTagList(posts) {
       let added = false;
@@ -50,6 +51,21 @@ export const useBlogStore = defineStore("blog", {
           JSON.stringify([...this.tagsColor]),
         );
       }
+    },
+    /* LIKES */
+    setLikes(postId, isIncrease) {
+      const post = this.getPostById(postId);
+      if (!post) {
+        return;
+      }
+      isIncrease ? post.reactions.likes++ : post.reactions.dislikes++;
+      // Save in store.
+      this.posts = this.posts.map((p) => (p.id == postId ? post : p));
+      // save in storage.
+      const posts = this.getSessionPosts().map((p) =>
+        p.id == postId ? post : p,
+      );
+      sessionStorage.setItem("blogPosts", JSON.stringify(posts));
     },
     /* POSTS */
     // Retrieve from alike backend posts.
@@ -116,7 +132,6 @@ export const useBlogStore = defineStore("blog", {
     },
     // CRUD => Patch post.
     updateCreatePost(postId, newPost, tag = null) {
-      
       // newPost.id exists ? update : create.
       const isPost = !!this.getPostById(postId);
       // Output to be set in SessionStorage.
@@ -139,11 +154,10 @@ export const useBlogStore = defineStore("blog", {
         if (tag && !newPost.tags.includes(tag)) {
           this.posts = this.posts.filter((post) => post.id != postId);
         }
-      }
+      } else {
       /*
        * CREATE POST
        **/
-      else {
         // Update Sessionstorage.
         posts = this.getSessionPosts();
         posts.unshift(newPost);

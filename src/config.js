@@ -1,4 +1,5 @@
 export const PRODUCTS_URL = "https://dummyjson.com/products";
+export const CATEGORIES_LIST_URL = `${PRODUCTS_URL}/category-list`;
 // Blog.
 /// CRUD.
 //// GET
@@ -13,4 +14,4 @@ export const BG_COLORS = [
 ];
 
 // ROLES
-export const AUTH_ROLES = [ "authenticated", "editor"];
+export const AUTH_ROLES = [ "customer", "editor"];

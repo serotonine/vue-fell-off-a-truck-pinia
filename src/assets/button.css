@@ -60,3 +60,33 @@
     }
   }
 }
+
+button.btn-favorite {
+  position: relative;
+  z-index: 1;
+  border-radius: 50%;
+  appearance: none;
+  padding: 0;
+  border: none;
+  width: 2em;
+  height: 2em;
+  background-color: white;
+  margin-right: 1em;
+}
+
+.btn-close {
+  border: none;
+  padding: 0.5em;
+  align-items: center;
+  font-size: 0.65em;
+  color:var(--color-body);
+  border-radius: 50%;
+  aspect-ratio: 1/1;
+  background-color: var(--color-xlight);
+  &:hover,
+  &:focus{
+    background-color: var(--color-light);
+
+  }
+   &:focus{border-color:var(--color-base)};
+}

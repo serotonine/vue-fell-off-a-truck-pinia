@@ -1,22 +1,27 @@
 import './assets/styles.css';
 import { createApp } from 'vue';
 import { createPinia } from 'pinia';
-import {createRouter, createWebHashHistory} from 'vue-router';
+import {createRouter, createWebHistory} from 'vue-router';
 import {routes} from './routes';
 import App from './App.vue';
 import { useAuthStore } from '@/stores/auth.store';
 // Router.
 const router = createRouter({
   routes,
-  history:createWebHashHistory()
+  history: createWebHistory()
 });
 // Navigation guards.
-router.beforeEach((to,from)=>{
-  if(to.meta.requireAuth){
+router.beforeEach((to, from) => {
+  // I.A. 
+  if (to.meta.requireAuth) {
     const authStore = useAuthStore();
-    if(!authStore.isAuthenticated){
-      /* If anonymous redirect to login page then redirect to page Source (cart, favorite). */
-       return { name: 'login-route', query: { redirect: to.fullPath } }
+    if (!authStore.isAuthenticated) {
+      return { name: 'login-route', query: { redirect: to.fullPath } };
+    }
+    const requiredRoles = to.meta.roles;
+    if (requiredRoles && !requiredRoles.includes(authStore.user.role)) {
+      authStore.logout();
+      return { name: 'login-route', query: { redirect: to.fullPath } };
     }
   }
 });

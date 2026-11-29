@@ -7,8 +7,9 @@
 // COMPOSITION API //
 import { defineStore } from "pinia";
 import { ref } from "vue";
-import { PRODUCTS_URL } from "@/config.js";
+import { PRODUCTS_URL, CATEGORIES_LIST_URL } from "@/config.js";
 
+// Products Page Store.
 export const useProductStore = defineStore("product", () => {
   // States.
   const error = ref(null);
@@ -22,11 +23,28 @@ export const useProductStore = defineStore("product", () => {
       return { id, title, price, thumbnail, tags };
     });
   };
-  const setCategories = (data) => data.forEach((product) => categories.value.add(product.category));
+  const setCategories = async () => {
+    if(!categories.value.size){
+      try{
+        const response = await fetch(CATEGORIES_LIST_URL);
+        if(!response.ok){
+           throw new Error(response.status);
+        }
+        const categoriesList = await response.json();
+        categoriesList.forEach((cat)=> categories.value.add(cat));
+      }
+      catch(err){
+         error.value = err.message;
+      }
+    }
+  };
 
   const loadProducts = async (category = null) => {
     isLoading.value = true;
-   const url = typeof category === 'string' ? `${PRODUCTS_URL}/category/${category}`: PRODUCTS_URL
+    const url =
+      typeof category === "string"
+        ? `${PRODUCTS_URL}/category/${category}`
+        : `${PRODUCTS_URL}?limit=300&sortBy=title`;
     try {
       /* ?sortBy=tags&order=asc */
       const response = await fetch(url);
@@ -35,16 +53,18 @@ export const useProductStore = defineStore("product", () => {
       }
       const data = await response.json();
       products.value = getProducts(data?.products);
-      setCategories(data?.products);
+      /*       setCategories(data?.products);
+       */
     } catch (err) {
       error.value = err.message;
     } finally {
       isLoading.value = false;
     }
   };
-  return { error, isLoading, products, categories, loadProducts };
+  return { error, isLoading, products, categories, loadProducts,  setCategories  };
 });
 
+// Product Detail Page Store.
 export const useProductDetailStore = defineStore("productDetail", () => {
   const error = ref(null);
   const isLoading = ref(false);
@@ -68,5 +88,5 @@ export const useProductDetailStore = defineStore("productDetail", () => {
       isLoading.value = false;
     }
   };
-  return { error, isLoading, product, loadProductDetail };
+  return { error, isLoading, product, loadProductDetail};
 });

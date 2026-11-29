@@ -21,8 +21,8 @@ watch(nbProducts, (current)=>{
 </script>
 
 <template>
-  <div class="container">
-    <h2>My Card</h2>
+  <div class="cart_wrapper">
+    <h2>My Cart</h2>
     <ul class="reset">
       <base-cart-item
         v-for="product in cart.products"
@@ -40,6 +40,7 @@ watch(nbProducts, (current)=>{
 .cart_total {
   display: flex;
   justify-content: space-between;
-  margin-top: 1em;
+  align-items: baseline;
+  margin-top: 1rem;
 }
 </style>

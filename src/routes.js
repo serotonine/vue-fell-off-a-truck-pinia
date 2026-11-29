@@ -24,18 +24,11 @@ export const routes = [
    * that is the case with 'alias'
    **/
   {
-    path: "/basket",
+    path: "/cart",
     component: CartPage,
     name: "cart-route",
-    meta: { requireAuth: true },
+    meta: { requireAuth: true, roles: ["customer"] },
   },
-
-  {
-    path: "/cart",
-    /* redirect: (to) => "/basket" */
-    redirect: { name: "basket" },
-  },
-  // End redirect.
   {
     path: "/login",
     component: BaseLogin,
@@ -53,6 +46,7 @@ export const routes = [
     alias: "/",
     children: [
       { path: "", component: ProductsPage, name: "products-route" },
+      { path: "category/:categoryId", component: ProductsPage, name: "products-category-route" },
       {
         path: "product/:productId(\\d+)",
         component: ProductDetailPage,
@@ -66,7 +60,7 @@ export const routes = [
     path: "/favorites",
     component: FavoritePage,
     name: "favorites-route",
-    meta: { requireAuth: true },
+    meta: { requireAuth: true, roles: ["customer"] },
   },
   {
     path: "/blog/:tag?",

@@ -19,10 +19,20 @@ function closeDialog() {
 <template>
   <Teleport to="main">
     <dialog ref="dialog">
-      <header class="blog-edit-form_header">
+      <header class="dialog_header">
         <close-btn @click="closeDialog"></close-btn>
       </header>
       <slot></slot>
     </dialog>
   </Teleport>
 </template>
+<style scoped>
+dialog{
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-base-light);
+}
+.dialog_header{
+  display:flex;
+  justify-content: flex-end;
+}
+</style>

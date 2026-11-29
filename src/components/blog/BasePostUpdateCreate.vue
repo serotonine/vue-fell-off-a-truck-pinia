@@ -70,7 +70,7 @@ function onSubmit(evt) {
             type="checkbox"
             name="tags"
             :value="tag"
-            :checked="post?.tags.includes(tag)"
+            :checked="post?.tags?.includes(tag)"
           />
           <small>{{ tag }}</small>
         </label>

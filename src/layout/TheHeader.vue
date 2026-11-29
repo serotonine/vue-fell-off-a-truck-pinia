@@ -1,5 +1,6 @@
 <script setup>
 import { useRouter } from "vue-router";
+import { storeToRefs } from "pinia";
 import { useAuthStore } from "@/stores/auth.store";
 import { useCartStore } from "@/stores/cart.store";
 import { useFavoriteStore } from "@/stores/favorite.store";
@@ -8,7 +9,7 @@ import { ShoppingCart, Heart } from "@lucide/vue";
 
 const auth = useAuthStore();
 const cart = useCartStore();
-const { favorites } = useFavoriteStore();
+const { favorites } = storeToRefs(useFavoriteStore());
 const router = useRouter();
 
 const logout = () => {
@@ -20,7 +21,7 @@ const logout = () => {
 <template>
   <header class="main-header">
     <div class="page_title">
-      <h1>Fell off a truck</h1>
+      <router-link :to="{name:'products-route'}"><h1>Fell off a truck</h1></router-link>
       <h3 v-if="auth.user" class="page_auth">
         <span></span><span>{{ capitalize(auth.user?.role) }}</span>
       </h3>
@@ -29,8 +30,8 @@ const logout = () => {
       <li>
         <router-link :to="{ name: 'products-route' }">Products</router-link>
       </li>
-      <li class="link_cart">
-        <div v-if="!!cart.nbProducts" class="link_cart_qty">
+      <li v-if="!!cart.nbProducts" class="link_cart">
+        <div class="link_cart_qty">
           <span>{{ cart.nbProducts }}</span>
         </div>
         <router-link :to="{ name: 'cart-route' }" aria-label="Cart">
@@ -73,7 +74,7 @@ const logout = () => {
   display: flex;
   flex-direction: column;
   align-items: baseline;
-  margin-bottom: 2em;
+  margin-bottom: 3rem;
   @media screen and (min-width: 820px) {
     flex-direction: row;
   }
@@ -136,6 +137,7 @@ const logout = () => {
 /* Links items */
 .link_cart {
   position: relative;
+  animation: popup 0.3s forwards ease-in-out;
   .link_cart_qty {
     position: absolute;
     top: -1.5ch;

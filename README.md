@@ -1,13 +1,52 @@
 # Fell off a truck
-## The purpose of this app is to use Pinia and the router
--  See 
-- Vue.js app
-- Pinia + router + Vue ^3
+## This app is a Vue3 Single Page Application built as a learning project for Vue Router and Pinia.
+
+## Stack
+- Vue3
+- Vue Router 4
+- Pinia
 - lucide icons
-- dummy data from https://dummyjson.com/
+- data fetched from https://dummyjson.com/
+
+## Pages
+
+┌───────────────────┬───────────────────────┬────────────────────────┐
+│       Page        │         Route         │          Auth          │
+├───────────────────┼───────────────────────┼────────────────────────┤
+│ ProductsPage      │ /products             │ public                 │
+├───────────────────┼───────────────────────┼────────────────────────┤
+│ ProductDetailPage │ /products/product/:id │ public                 │
+├───────────────────┼───────────────────────┼────────────────────────┤
+│ CartPage          │ /cart                 │ customer               │
+├───────────────────┼───────────────────────┼────────────────────────┤
+│ FavoritePage      │ /favorites            │ customer               │
+├───────────────────┼───────────────────────┼────────────────────────┤
+│ BlogPage          │ /blog/:tag?           │ public (write: editor) │
+└───────────────────┴───────────────────────┴────────────────────────┘
+
+## Auth & Roles
+
+Two roles: customer and editor.
+- Not logged in → redirected to login with ?redirect= to return after login
+- Wrong role → auto logout + login with redirect
+- editor → can create/edit blog posts
+- customer → can access cart and favorites
+
+## Stores
+- product.store — product list + product detail (two separate stores)
+- cart.store — in-memory cart (add/remove, total)
+- favorite.store — favorites stored in a Map
+- blog.store — posts with CRUD via sessionStorage (simulates a backend)
+- auth.store — user/role, isAuthenticated computed
 
 
-This template should help get you started developing with Vue 3 in Vite.
+## Notable components
+
+- BaseDialog — native <dialog> wrapper with Teleport to <main>, exposes closeDialog() via defineExpose.
+- BasePostUpdateCreate — create/update post form inside a dialog
+- BaseToggleFavoriteBtn — heart button to add/remove favorites
+
+# Vue doc
 
 ## Recommended IDE Setup
 

@@ -43,11 +43,12 @@ export default {
       <span v-if="tagParam"> / {{ tagParam }}</span>
     </h2>
     <router-link
-      v-if="authStore.user"
+      v-if="authStore.user && authStore.user.role === 'editor'"
       :to="{ name: 'blog-add-post' }"
       class="btn btn-cta"
-      >Create post</router-link
-    >
+      >Create post</router-link>
+         <router-link v-else :to="{name:'login-route'}"><small>Login as 'Editor' to edit.</small></router-link>
+
   </header>
   <div class="wrapper_content">
     <div class="loader">
@@ -71,7 +72,7 @@ export default {
 .blog_header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
   margin-bottom: 1rem;
   h2 {
     margin-bottom: 0;
