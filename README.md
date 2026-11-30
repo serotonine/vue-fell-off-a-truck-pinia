@@ -1,8 +1,20 @@
 # [Fell off a truck](https://serotonine-vue-feel-off-a-truck.netlify.app/)
 
-## This app is a Vue3 Single Page Application built as a learning project for Vue Router and Pinia.
+## A Vue 3 shopping and blogging Single Page Application built to practice Vue Router and Pinia.
+## [The live demo is hosted on Netlify.](https://serotonine-vue-feel-off-a-truck.netlify.app/)
 
-## Stack
+
+## Features
+
+- Browse products and view product details
+- Manage a shopping cart and favorites
+- Role-based authentication for customers and editors
+- Create, edit, and filter by tag blog posts
+- Fetch product data from DummyJSON
+- Persist blog data in sessionStorage
+
+## Tech Stack
+
 - Vue3
 - Vue Router 4
 - Pinia
