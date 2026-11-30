@@ -30,6 +30,10 @@ function closeDialog() {
 dialog{
   border-radius: 0.5rem;
   border: 1px solid var(--color-base-light);
+  max-width: 100ch;
+  &::backdrop{
+    opacity:0.85;
+  }
 }
 .dialog_header{
   display:flex;

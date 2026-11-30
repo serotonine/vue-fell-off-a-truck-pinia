@@ -63,17 +63,19 @@ function onSubmit(evt) {
   <base-dialog ref="baseDialog">
     <form @submit.prevent="onSubmit">
       <p class="error">{{ error }}</p>
-      <fieldset>
+      <fieldset class="tags_wrapper">
         <legend><small>Tags</small></legend>
-        <label v-for="tag in blogTags" :key="tag" class="tag">
-          <input
-            type="checkbox"
-            name="tags"
-            :value="tag"
-            :checked="post?.tags?.includes(tag)"
-          />
-          <small>{{ tag }}</small>
-        </label>
+        <div>
+          <label v-for="tag in blogTags" :key="tag" class="tag">
+            <input
+              type="checkbox"
+              name="tags"
+              :value="tag"
+              :checked="post?.tags?.includes(tag)"
+            />
+            <small>{{ tag }}</small>
+          </label>
+        </div>
       </fieldset>
       <label class="blog-edit-form_el"
         ><small>Title</small
@@ -125,11 +127,24 @@ function onSubmit(evt) {
   margin-left: auto;
 }
 fieldset {
-  display: flex;
-  flex-wrap: wrap;
   margin-top: 0.5rem;
-  gap: 0.25rem;
+  &.tags_wrapper {
+    max-height: 10ch;
+    overflow-y: scroll;
+    div {
+      display: grid;
+     
+      @media (min-width: 480px) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      @media (min-width: 640px) {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+  }
   &.reactions_wrapper {
+    display: flex;
+    flex-wrap: wrap;
     gap: 1rem;
   }
   label {
