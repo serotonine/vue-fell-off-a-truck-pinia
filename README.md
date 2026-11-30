@@ -1,4 +1,5 @@
-# Fell off a truck
+# [Fell off a truck](https://serotonine-vue-feel-off-a-truck.netlify.app/)
+
 ## This app is a Vue3 Single Page Application built as a learning project for Vue Router and Pinia.
 
 ## Stack
@@ -10,19 +11,13 @@
 
 ## Pages
 
-┌───────────────────┬───────────────────────┬────────────────────────┐
-│       Page        │         Route         │          Auth          │
-├───────────────────┼───────────────────────┼────────────────────────┤
-│ ProductsPage      │ /products             │ public                 │
-├───────────────────┼───────────────────────┼────────────────────────┤
-│ ProductDetailPage │ /products/product/:id │ public                 │
-├───────────────────┼───────────────────────┼────────────────────────┤
-│ CartPage          │ /cart                 │ customer               │
-├───────────────────┼───────────────────────┼────────────────────────┤
-│ FavoritePage      │ /favorites            │ customer               │
-├───────────────────┼───────────────────────┼────────────────────────┤
-│ BlogPage          │ /blog/:tag?           │ public (write: editor) │
-└───────────────────┴───────────────────────┴────────────────────────┘
+| Page              | Route                   | Auth                   |
+|-------------------|-------------------------|------------------------|
+| ProductsPage      | `/products`             | public                 |
+| ProductDetailPage | `/products/product/:id` | public                 |
+| CartPage          | `/cart`                 | customer               |
+| FavoritePage      | `/favorites`            | customer               |
+| BlogPage          | `/blog/:tag?`           | public (write: editor) |
 
 ## Auth & Roles
 
