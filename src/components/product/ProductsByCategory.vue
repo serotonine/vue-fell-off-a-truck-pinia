@@ -13,7 +13,6 @@ const { categories } = storeToRefs(productStore);
 const catSelect = ref(props.currentCategory);
 
 onMounted(() => {
-  console.log("currentCategory", props.currentCategory);
   if (!categories.value.size) {
     productStore.setCategories();
   }

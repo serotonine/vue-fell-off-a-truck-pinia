@@ -2,6 +2,8 @@
  * ProductsPage.vue
 */
 .products_grid {
+  margin-bottom: 1rem;
+
   @media screen and (min-width: 480px) {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -86,6 +88,7 @@
       inset: 0;
     }
   }
+
   .product_price {
     font-weight: 800;
     margin-top: auto;
@@ -99,30 +102,33 @@
  * BaseCartItem.vue
  * BaseFavorite.vue
 */
-.cart_wrapper{
-  @media (min-width:640px){
+.cart_wrapper {
+  @media (min-width:640px) {
     margin: 0 auto;
     max-width: 500px;
   }
 }
+
 .product_item {
-  
-  
-  
+
+
+
   .product_content {
     flex: 1;
     display: flex;
     flex-direction: column;
   }
 
-  
+
 }
+
 /* KEEP */
 .product_item {
   display: flex;
   gap: 1rem;
   border: 1px solid lightgray;
   padding: 0.5rem 1rem 0.5rem 0.5rem;
+
   &:nth-child(n + 1) {
     margin-top: 1em;
   }
@@ -131,21 +137,30 @@
     background-color: aliceblue;
     margin: 0;
     width: 100px;
+
     @media (min-width: 480px) {
       width: 150px;
     }
-    img{transition: transform 0.15s ease-out;}
-    &:hover{
-      img{ transform: scale(1.25);}
+
+    img {
+      transition: transform 0.15s ease-out;
     }
-  
+
+    &:hover {
+      img {
+        transform: scale(1.25);
+      }
+    }
+
   }
+
   .product_desc {
     display: flex;
     flex-direction: column;
+
     header {
       display: flex;
-      flex-direction:column-reverse;
+      flex-direction: column-reverse;
 
       @media (min-width: 480px) {
         align-items: baseline;
@@ -153,22 +168,26 @@
         flex-direction: row;
       }
     }
+
     h4 {
       font-weight: 300;
       margin-top: 0;
       margin-bottom: 0.5em;
     }
+
     h5 {
       flex: 1;
       margin-top: 0;
       margin-bottom: 2em;
     }
   }
+
   .product_qty {
     button {
       aspect-ratio: 1/1;
       min-width: 4ch;
     }
+
     span {
       padding: 0 0.5em;
     }
